@@ -51,8 +51,13 @@ export default function DocumentsPage() {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const newDoc = await uploadDocumentAction(formData);
-      setDocuments((prev) => [newDoc, ...prev]);
+      const result = await uploadDocumentAction(formData);
+      
+      if (result.error) {
+        setError(result.error);
+      } else if (result.data) {
+        setDocuments((prev) => [result.data!, ...prev]);
+      }
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to upload document.");
